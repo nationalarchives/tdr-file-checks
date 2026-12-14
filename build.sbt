@@ -19,6 +19,12 @@ ThisBuild / assembly / assemblyMergeStrategy := {
   case _                                         => MergeStrategy.first
 }
 
+ThisBuild / dependencyOverrides ++= nettyOverrides
+
+// sbt 2 defaults exportJars to true; keep class directories on the classpath so
+// resources (e.g. signature files) can be listed via getResource("/")
+ThisBuild / exportJars := false
+
 // Common test settings
 ThisBuild / Test / fork := true
 ThisBuild / Test / envVars := Map(
@@ -68,6 +74,9 @@ lazy val root = (project in file("."))
       scalaTest % Test,
       wiremock % Test
     ),
+    assembly / assemblyOutputPath := Def.uncached {
+      baseDirectory.value / "target" / "scala-2.13" / (assembly / assemblyJarName).value
+    },
     assembly / skip := false,
     assembly / assemblyJarName := "file-checks.jar"
   )
