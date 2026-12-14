@@ -19,7 +19,7 @@ ThisBuild / assembly / assemblyMergeStrategy := {
   case _                                         => MergeStrategy.first
 }
 
-ThisBuild / dependencyOverrides ++= nettyOverrides
+ThisBuild / dependencyOverrides ++= nettyOverrides ++ bouncyCastleOverride
 
 // sbt 2 defaults exportJars to true; keep class directories on the classpath so
 // resources (e.g. signature files) can be listed via getResource("/")
