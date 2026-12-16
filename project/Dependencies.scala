@@ -32,7 +32,7 @@ object Dependencies {
   lazy val circeCore = "io.circe" %% "circe-core" % circeVersion
   lazy val circeGeneric = "io.circe" %% "circe-generic" % circeVersion
   lazy val circeParser = "io.circe" %% "circe-parser" % circeVersion
-  lazy val scalaLogging = "com.typesafe.scala-logging" %% "scala-logging" % "3.9.6"
+  lazy val scalaLogging = "com.typesafe.scala-logging" %% "scala-logging" % "4.0.0"
   lazy val logback = "ch.qos.logback" % "logback-classic" % "1.6.8"
   lazy val logstashLogbackEncoder = "net.logstash.logback" % "logstash-logback-encoder" % "9.0"
   lazy val mockito = "org.mockito" %% "mockito-scala" % "2.1.0"
