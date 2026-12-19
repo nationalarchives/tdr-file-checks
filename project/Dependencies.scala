@@ -3,7 +3,7 @@ import sbt.*
 object Dependencies {
 
   private val circeVersion = "0.14.17"
-  private val nettyVersion = "4.1.142.Final"
+  private val nettyVersion = "4.2.22.Final"
   private val bouncyCastleVersion = "1.87"
 
   lazy val bouncyCastleOverride: Seq[ModuleID] = Seq(
